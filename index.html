@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e8b8c2">
+  <title>Invitación | Sirenia Thayla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;}
+    body{
+      min-height:100vh;display:grid;place-items:center;overflow:hidden;
+      background:radial-gradient(ellipse at 50% 42%,#fff9f7 0%,#f9e9e9 48%,#e9cbd0 100%);
+      color:#8c5965;font-family:'Cormorant Garamond',serif;
+    }
+    .scene{position:relative;width:min(88vw,440px);display:flex;flex-direction:column;align-items:center;}
+    .hint{font-family:'Great Vibes',cursive;font-size:clamp(27px,6vw,38px);line-height:1.15;text-align:center;color:#a96f7d;margin:0 0 16px;text-shadow:0 1px 0 #fff;transition:opacity .4s ease,transform .4s ease;}
+    .envelope-wrap{position:relative;width:100%;filter:drop-shadow(0 18px 22px rgba(126,78,87,.20));transform-origin:50% 52%;transition:transform .8s ease,opacity .8s ease;}
+    .envelope{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;}
+    /* El área interactiva está colocada exactamente sobre el sello central. */
+    .seal-hit{position:absolute;left:50%;top:45.5%;width:25%;height:17%;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent;}
+    .seal-hit:focus-visible{outline:2px solid #bd8b45;outline-offset:5px}
+    .card{position:absolute;z-index:-1;left:7%;right:7%;bottom:8%;height:75%;border:1px solid rgba(192,151,112,.75);border-radius:8px;background:linear-gradient(145deg,#fffaf7,#f8e6e7);box-shadow:0 8px 24px rgba(126,78,87,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;color:#956875;opacity:0;transform:translateY(45px) scale(.92);}
+    .card .small{font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+    .card .name{font-family:'Great Vibes',cursive;font-size:clamp(35px,8vw,54px);margin:8px 0;color:#a86d7a}
+    .card .line{width:54px;height:1px;background:#c9a36d;margin:8px auto}
+    .sparkle-layer{position:absolute;inset:-8%;pointer-events:none;z-index:8;overflow:visible;opacity:0}
+    .spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff9db;box-shadow:0 0 7px 3px rgba(255,226,153,.85),0 0 17px 6px rgba(255,210,133,.45);animation:twinkle 1s ease-in-out infinite alternate;}
+    .spark:before,.spark:after{content:"";position:absolute;left:50%;top:50%;background:#fff9e8;transform:translate(-50%,-50%);}
+    .spark:before{width:2px;height:20px}.spark:after{height:2px;width:20px}
+    .scene.opening .sparkle-layer{opacity:1}
+    .scene.opening .hint{opacity:0;transform:translateY(-8px)}
+    .scene.opening .card{z-index:2;opacity:1;transform:translateY(-8%) scale(1);transition:transform 1.25s cubic-bezier(.2,.8,.2,1),opacity .6s ease .15s;}
+    .scene.opening .envelope-wrap{transform:translateY(30%) scale(.94);opacity:0;transition:transform 1.45s ease 1.2s,opacity .8s ease 1.65s;}
+    .scene.opening .seal-hit{pointer-events:none}
+    @keyframes twinkle{from{opacity:.35;transform:scale(.55) rotate(0)}to{opacity:1;transform:scale(1.35) rotate(45deg)}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="scene" id="scene">
+    <p class="hint">Toca el sello para abrir la invitación</p>
+    <div class="envelope-wrap">
+      <img class="envelope" src="sobre-sirenia-thayla.png" alt="Sobre rosa polvoriento con flores y mariposas doradas">
+      <button class="seal-hit" id="openSeal" aria-label="Abrir invitación tocando el sello"></button>
+    </div>
+    <div class="card" aria-hidden="true">
+      <div class="small">Estás cordialmente invitado a</div>
+      <div class="name">Sirenia Thayla</div>
+      <div class="line"></div>
+      <div class="small">Toca para descubrir la invitación</div>
+    </div>
+    <div class="sparkle-layer" id="sparkles" aria-hidden="true"></div>
+  </main>
+  <script>
+    (()=>{
+      const destination='https://sites.google.com/view/sirenia-thayla/home';
+      const scene=document.getElementById('scene');
+      const button=document.getElementById('openSeal');
+      const layer=document.getElementById('sparkles');
+      let started=false;
+      // Destellos repartidos alrededor del sobre.
+      for(let i=0;i<34;i++){
+        const s=document.createElement('i');s.className='spark';
+        s.style.left=(4+Math.random()*92)+'%';
+        s.style.top=(3+Math.random()*94)+'%';
+        s.style.animationDelay=(Math.random()*1.1)+'s';
+        s.style.animationDuration=(.65+Math.random()*.8)+'s';
+        const size=4+Math.random()*5;s.style.width=size+'px';s.style.height=size+'px';
+        layer.appendChild(s);
+      }
+      button.addEventListener('click',()=>{
+        if(started)return;started=true;
+        scene.classList.add('opening');
+        window.setTimeout(()=>{window.location.href=destination;},3000);
+      });
+    })();
+  </script>
+</body>
+</html>
